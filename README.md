@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Wave Header (Deep Slate #17191D + Soft Lilac #D4BCC8, Poppins) -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:17191D,55:24272E,100:D4BCC8&height=210&section=header&text=Shivaji%20Jadhav&fontSize=52&fontColor=D4BCC8&font=Poppins&animation=fadeIn&fontAlignY=36&desc=Full%20Stack%20Engineer%20%E2%80%A2%20React%20%E2%80%A2%20Next.js%20%E2%80%A2%20TypeScript%20%E2%80%A2%20Cloudflare&descAlignY=58&descSize=15" width="100%" alt="Shivaji Jadhav" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:17191D,55:24272E,100:D4BCC8&height=210&section=header&text=Shivaji%20Jadhav&fontSize=52&fontColor=D4BCC8&font=Poppins&animation=fadeIn&fontAlignY=36&desc=Full%20Stack%20Engineer%20%E2%80%A2%20React%20%E2%80%A2%20Next.js%20%E2%80%A2%20TypeScript%20%E2%80%A2%20PostgreSQL&descAlignY=58&descSize=15" width="100%" alt="Shivaji Jadhav" />
 
 <!-- Animated Typing Intro (Poppins, Soft Lilac) -->
 <a href="https://grabbys-portfolio.vercel.app/">
