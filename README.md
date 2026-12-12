@@ -53,12 +53,11 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <h4>GrabBots</h4>
-      <sub><b>Open-Source AI Agent Squad Platform</b></sub>
+    <td>
+      <h4>GrabBots — Open-Source AI Agent Squad Platform</h4>
       <p>
-        <a href="https://grabots.fun/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=vercel&logoColor=17191D" alt="Live" /></a>
-        <a href="https://github.com/GrabbyGrabby/GrabBots"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" alt="GitHub" /></a>
+        <a href="https://grabots.fun/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=vercel&logoColor=17191D" height="20" alt="Live" /></a>
+        <a href="https://github.com/GrabbyGrabby/GrabBots"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" height="20" alt="GitHub" /></a>
       </p>
       <ul>
         <li>DAG workflows across <b>68 subagent roles</b>, <b>20 skills</b> & <b>300+ MCP connectors</b></li>
@@ -67,12 +66,13 @@
       </ul>
       <sub><code>TypeScript</code> · <code>React 19</code> · <code>Electron</code> · <code>Capacitor</code> · <code>Cloudflare</code></sub>
     </td>
-    <td width="33%" valign="top">
-      <h4>GrabMails</h4>
-      <sub><b>Edge-Serverless Microservices Suite</b></sub>
+  </tr>
+  <tr>
+    <td>
+      <h4>GrabMails — Edge-Serverless Microservices Suite</h4>
       <p>
-        <a href="https://grabby.qzz.io/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=cloudflare&logoColor=17191D" alt="Live" /></a>
-        <a href="https://github.com/GrabbyGrabby/GrabMails"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" alt="GitHub" /></a>
+        <a href="https://grabby.qzz.io/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=cloudflare&logoColor=17191D" height="20" alt="Live" /></a>
+        <a href="https://github.com/GrabbyGrabby/GrabMails"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" height="20" alt="GitHub" /></a>
       </p>
       <ul>
         <li>Full productivity suite: Email, Drive, Calendar, Booking & Contacts</li>
@@ -81,12 +81,13 @@
       </ul>
       <sub><code>Cloudflare Workers</code> · <code>Hono</code> · <code>D1/KV/R2</code> · <code>React 19</code> · <code>Playwright</code></sub>
     </td>
-    <td width="33%" valign="top">
-      <h4>MiniDocs</h4>
-      <sub><b>Private Media Optimization SaaS</b></sub>
+  </tr>
+  <tr>
+    <td>
+      <h4>MiniDocs — Private Media Optimization SaaS</h4>
       <p>
-        <a href="https://minidocs-io.vercel.app/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=vercel&logoColor=17191D" alt="Live" /></a>
-        <a href="https://github.com/GrabbyGrabby/MiniDocs"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" alt="GitHub" /></a>
+        <a href="https://minidocs-io.vercel.app/"><img src="https://img.shields.io/badge/Live-D4BCC8?style=flat-square&logo=vercel&logoColor=17191D" height="20" alt="Live" /></a>
+        <a href="https://github.com/GrabbyGrabby/MiniDocs"><img src="https://img.shields.io/badge/GitHub-17191D?style=flat-square&logo=github&logoColor=D4BCC8" height="20" alt="GitHub" /></a>
       </p>
       <ul>
         <li><b>100% in-browser</b> image & video optimization with <b>0 KB</b> server storage</li>
