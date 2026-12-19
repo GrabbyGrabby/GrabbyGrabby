@@ -338,7 +338,7 @@ def hero() -> None:
            color=WHITE, dot=(WHITE, BLUE), anchor="middle")
     s.text(w / 2, 190, "Fullstack systems & AI", font="serif", size=66, anchor="middle", tracking=-1.6)
     s.text(w / 2, 254, "agents built for real users", font="serif", size=66, anchor="middle", tracking=-1.6)
-    s.text(w / 2, 292, "Building GrabBots, desktop & mobile apps, and modern web software.", size=15.5,
+    s.text(w / 2, 292, "React · Next.js · Python · TypeScript · PostgreSQL", size=15.5,
            anchor="middle", fill="#e3ebff")
 
     # call to action (the whole banner links to the portfolio)
@@ -500,10 +500,14 @@ def scale() -> None:
 
 
 COVERS = [
-    ("grabbots", "GrabBots", "AI Agent Squad Platform", "TypeScript · Electron · Android",
+    ("grabbots", "GrabBots", "AI Agent Squad Platform", "TypeScript · React · Electron · Android",
      [(0, "#0a2196"), (0.55, "#1943e3"), (1, "#628dff")]),
-    ("portfolio", "Portfolio", "Fullstack Projects & Web Apps", "React · Next.js · PostgreSQL",
+    ("grabmails", "GrabMails", "Edge-Serverless Productivity Suite", "Cloudflare Workers · Hono · React · MCP",
      [(0, "#0f172a"), (0.55, "#1e3a8a"), (1, "#60a5fa")]),
+    ("grabbids", "GrabBids", "Rank Your Products", "TypeScript · Fullstack Web App",
+     [(0, "#0c4a6e"), (0.55, "#0284c7"), (1, "#7dd3fc")]),
+    ("minidocs", "MiniDocs", "Private Media Optimization SaaS", "Next.js 16 · React 19 · TypeScript",
+     [(0, "#1e1b4b"), (0.55, "#4338ca"), (1, "#a5b4fc")]),
 ]
 
 def cover(index: int, slug: str, title: str, tag: str, sub: str, cols: int) -> None:
