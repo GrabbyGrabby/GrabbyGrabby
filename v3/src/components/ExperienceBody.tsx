@@ -15,7 +15,7 @@ export function ExperienceBody({ r }: { r: Role }) {
       <header className="case-hero" style={{ ['--field' as string]: ROLE_COLOR[r.id] ?? '#c6ff2e' }}>
         <p className="mono case-back">Experience · {dateRange(r.display_date)}</p>
         <h2 className="case-title">{r.company}</h2>
-        <p className="case-line"><b>{r.title}.</b> {r.summary}</p>
+        <p className="case-line"><b>Cloud PMS</b> — {r.title} · {r.summary.replace(/^Cloud PMS\s*—\s*/i, '')}</p>
       </header>
       <div className="case-body">
         {r.highlights.length > 0 && <section className="case-sec"><h3>Highlights</h3><ul className="case-list">{r.highlights.map((h) => <li key={h}>{h}</li>)}</ul></section>}

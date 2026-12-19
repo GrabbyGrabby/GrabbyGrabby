@@ -14,8 +14,9 @@ export function Heatmap() {
           <i key={date} className={`l${level(count)}`} style={{ ['--c' as string]: Math.floor((i + firstWeekday) / 7) }} title={`${count} on ${date}`} />
         ))}
       </div>
-      <figcaption>
-        <b>{data.total.toLocaleString('en-US')}</b> contributions in the last year.
+      <figcaption className="heat-legend">
+        <span><b>{data.total.toLocaleString('en-US')}</b> contributions in the last year</span>
+        <span className="heat-scale" aria-hidden="true">Less <i className="l0" /><i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" /> More</span>
       </figcaption>
     </figure>
   );

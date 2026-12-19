@@ -192,14 +192,22 @@ h1, h2, h3, p { margin: 0; }
 .h-about p { margin: 1.2rem 0 1.6rem; max-width: 44ch; opacity: 0.9; }
 @media (max-width: 860px) { .h-about { grid-template-columns: 1fr; } }
 
-/* Contribution heatmap (on blue) */
-.heat { margin: 0; }
+/* Contribution heatmap (red, matching dark terminal card) */
+.heat { margin: 0; padding: 1.25rem; border-radius: 14px; background: #0a0a0c; border: 1px solid rgb(255 255 255 / 0.08); color: #d4d4d8; }
+.h-about .heat figcaption { color: #a1a1aa; }
 .heat-grid { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(2px, 0.26vw, 5px); }
 .heat-grid::before { content: ''; grid-row: span var(--offset); }
-.heat-grid i { aspect-ratio: 1; border-radius: 2px; background: rgb(255 255 255 / var(--a)); animation: cell 0.6s var(--ease) backwards; /* not `both`: Chrome keeps every held animation on its own GPU layer (365 cells = 365 layers, janky scroll) */ animation-delay: calc(var(--c) * 14ms + 200ms); }
-.heat-grid .l0 { --a: 0.1; } .heat-grid .l1 { --a: 0.32; } .heat-grid .l2 { --a: 0.55; } .heat-grid .l3 { --a: 0.8; } .heat-grid .l4 { --a: 1; }
+.heat-grid i { aspect-ratio: 1; border-radius: 2px; animation: cell 0.6s var(--ease) backwards; animation-delay: calc(var(--c) * 14ms + 200ms); }
+.heat-grid .l0, .h-about .heat-grid .l0, .heat-scale .l0 { background: #202024; }
+.heat-grid .l1, .h-about .heat-grid .l1, .heat-scale .l1 { background: #4f1d1d; }
+.heat-grid .l2, .h-about .heat-grid .l2, .heat-scale .l2 { background: #8c2323; }
+.heat-grid .l3, .h-about .heat-grid .l3, .heat-scale .l3 { background: #cf3434; }
+.heat-grid .l4, .h-about .heat-grid .l4, .heat-scale .l4 { background: #ff3b3b; }
 @keyframes cell { from { opacity: 0; transform: scale(0.3); } }
 .heat figcaption { margin-top: 0.9rem; font: 400 0.82rem/1.4 var(--mono); }
+.heat-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.heat-scale { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.76rem; }
+.heat-scale i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 
 /* Architecture diagrams (sit on a project colour) */
 .pipe { margin: 0; }
