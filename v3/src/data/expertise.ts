@@ -6,48 +6,31 @@ function study(id: number, name: string, detail: string) {
   return { project, name, detail };
 }
 
-// The routes, rendered pages and crawler exports all use these same project records.
 export const expertise = {
-  '/expertise/voice-ai': {
-    heading: 'Voice AI',
-    title: 'Voice AI Engineer | Speech & Agent Evaluation | Shivaji Jadhav',
-    description: 'How Shivaji Jadhav builds real-time voice agents, tests prompts in simulated conversations and measures offline speech recognition on a CPU.',
-    lead: 'An interviewer hears “I’ve fixed it” while the bug is still on screen. What should it say next?',
-    approach: 'In Socratis, I give the interviewer a live view of the code. It can check the claim against the latest edit and stay quiet while the candidate is still typing. A bug, a stall or a change of approach can prompt a question.',
-    question: 'What makes a voice agent better?',
-    answer: 'I test speech recognition and conversation quality separately. Time to first word tells me how quickly a transcript starts. Word error rate tells me what it missed. Neither tells me whether the interviewer interrupted a good line of reasoning. For that, I need to replay a conversation and examine the decision to speak.',
+  '/expertise/ai-agents': {
+    heading: 'AI Agents',
+    title: 'AI Agent Engineer | GrabBots | Shivaji Jadhav',
+    description: 'How Shivaji Jadhav builds cross-platform AI agent squads, MCP connectors, and sandboxed execution in GrabBots.',
+    lead: 'How do you let AI agents run real work across Windows, Linux, and Android safely?',
+    approach: 'In GrabBots, agents run in isolated workspaces with Bubblewrap namespaces, seccomp filtering, encrypted vaults, and human-in-the-loop approvals.',
+    question: 'What keeps multi-agent workflows reliable?',
+    answer: 'Clear contracts, DAG orchestration across specialized subagent roles, and automated verification — GrabBots ships with 461 E2E and 42 Electron tests.',
     cases: [
-      study(16, 'Socratis', 'I pass editor changes to a live voice interviewer so it can ask about the code the candidate actually wrote.'),
-      study(13, 'Odeon', 'I simulate difficult callers and score each conversation against several criteria. A prompt revision has to clear every threshold, so a high average can’t hide a failing test.'),
-      study(11, 'Svara', 'On the same Linux CPU, Moonshine base decoded the first audio window in a median 54 ms, compared with 290 ms for faster-whisper base.en. Across three clips, the mean word error rates were 5.56% and 8.33% respectively.'),
+      study(1, 'GrabBots', 'Cross-platform AI agent squad platform orchestrating 68 specialized subagent roles and 300+ MCP connectors.'),
+      study(2, 'GrabMails', 'MCP JSON-RPC server and Workers AI Copilot secured with hashed bearer keys and 122 Playwright E2E tests.'),
     ],
   },
-  '/expertise/rag': {
-    heading: 'Document search',
-    title: 'RAG Engineer | Document Search & Citations | Shivaji Jadhav',
-    description: 'Shivaji Jadhav builds retrieval-augmented generation (RAG) systems for scanned PDFs, charts and numbered clauses, with source review and human escalation.',
-    lead: 'If a chart contains the only copy of a number, what will a text search find?',
-    approach: 'I build retrieval-augmented generation (RAG) systems that preserve the evidence people need to check an answer. For a chart, that means making the labels and values searchable. For a law, it means keeping the section number attached to its text.',
-    question: 'Where did the answer go wrong?',
-    answer: 'Take a question about a fee deadline. First, check whether the date made it out of the scanned circular. Then look at which year’s circular the search returned. Finally, compare the answer with the cited passage. Each failure calls for a different change to the parser, the ranking or the answer review.',
+  '/expertise/full-stack': {
+    heading: 'Full-Stack Web',
+    title: 'Full-Stack Engineer | React, Next.js, TypeScript, PostgreSQL | Shivaji Jadhav',
+    description: 'Shivaji Jadhav builds fast, accessible, privacy-first full-stack applications with React, Next.js, TypeScript, Python, and PostgreSQL.',
+    lead: 'Fast initial loads and zero unnecessary server storage.',
+    approach: 'From route-level code-splitting (62% smaller bundle in Cloud PMS) to browser-memory media compression (85% payload cut in MiniDocs), performance is built in from day one.',
+    question: 'How do you keep apps fast and maintainable?',
+    answer: 'Profile before optimizing, cache smartly with TanStack Query, type everything in TypeScript, and back critical flows with Playwright and Jest tests.',
     cases: [
-      study(7, 'Waldo', 'I use OCR for scanned pages and a vision model to transcribe figures. The system grades retrieved passages and can rewrite an unsuccessful query within a retry limit.'),
-      study(18, 'NyaySaathi', 'I keep statutory sections intact and give exact reference matches priority when ranking passages. Two adjacent sections can sound almost identical and say different things.'),
-      study(17, 'PolySEE', 'I show campus administrators the source passages and confidence behind each proposed answer. They decide what goes live. Uncertain questions go to a person.'),
-    ],
-  },
-  '/expertise/browser-automation': {
-    heading: 'Browser automation',
-    title: 'Browser Automation Engineer | Playwright & AI | Shivaji Jadhav',
-    description: 'How Shivaji Jadhav uses Selenium for scheduled data collection and Playwright for AI browser agents that report ambiguous targets and changes to the page.',
-    lead: 'A browser agent clicks “Next” and reports success. How do you know it collected the second page?',
-    approach: 'I separate the action from the result. On a paginated table I’d compare the row identifiers before and after the click. If only a loading spinner changed, the agent still has no evidence that it reached new records.',
-    question: 'When does a script need an agent?',
-    answer: 'For a report that lives in the same place each morning, I can schedule a browser script and check the result. When a caller describes a goal in words, the harder problem is choosing a target. If two tables both have a “Next” button, the caller needs enough context to choose between them before the browser acts.',
-    cases: [
-      study(52, 'Scheduled retrieval', 'For a service without an API, I built a Selenium job that maintains its login between runs, retrieves the requested information and delivers it to a messaging channel.'),
-      study(65, 'jevbrowse', 'My Playwright prototype matches an intent to elements on the live page. It returns alternatives for ambiguous targets and reports what changed after each action. Agents can call it through an SDK or MCP.'),
-      study(69, 'ClientFinder', 'I’m building a workspace that checks promising freelance listings again before review. It ranks leads and leaves the decision to contact someone with me.'),
+      study(3, 'GrabBids', 'Product ranking and discovery platform built with TypeScript, Next.js, React, and PostgreSQL.'),
+      study(4, 'MiniDocs', 'Browser-memory image and video optimizer achieving up to 85% reduction with zero server-side file storage.'),
     ],
   },
 };
