@@ -1,0 +1,39 @@
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { person } from '../content';
+import { MOODS } from '../lib/moods';
+import { moodIcon } from '../lib/tab-mood';
+import { setSound, soundOn } from '../lib/sound';
+import { lenis } from '../lib/smooth';
+
+export function Nav() {
+  const [sound, setSoundState] = useState(soundOn);
+  const { pathname } = useLocation();
+  // The mascot by the name changes mood every time the visitor clicks something clickable (never the same twice).
+  // startTabMoods() has already loaded all nine small pictures, so every swap is instant.
+  const [mood, setMood] = useState(0);
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('a, button, [role="button"], summary, label, select')) return;
+      setMood((i) => (i + 1 + Math.floor(Math.random() * (MOODS.length - 1))) % MOODS.length);
+    };
+    addEventListener('click', onClick, true);
+    return () => removeEventListener('click', onClick, true);
+  }, []);
+  return (
+    <header className="nav">
+      {/* Already home: the route doesn't change, so glide back up to the hero instead. */}
+      <Link to="/" className="nav-mark" aria-label="Shivaji Jadhav, home" onClick={() => { if (pathname === '/') lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); }}><img src={moodIcon(MOODS[mood])} alt="" width={28} height={28} /><span className="nav-name">Shivaji Jadhav</span></Link>
+      <nav aria-label="Pages">
+        <NavLink to="/projects">Projects</NavLink>
+        <NavLink to="/about">About</NavLink>
+      </nav>
+      <button className={`nav-sound${sound ? '' : ' is-off'}`} onClick={() => { setSound(!sound); setSoundState(!sound); }} aria-pressed={sound} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" />{sound
+          ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          : <path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}</svg>
+      </button>
+      <a className="nav-cta" href={`mailto:${person.email}`}>Email me</a>
+    </header>
+  );
+}

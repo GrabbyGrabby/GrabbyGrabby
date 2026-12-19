@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "title": "Frontend Developer (React Intern)",
+    "company": "RN Softwares & Consultors",
+    "display_date": "July 2025 - Aug 2026",
+    "summary": "Cloud PMS — Enterprise Multi-Tenant Hotel ERP in Kolhapur, Maharashtra. Cut initial bundle size by 62% (1.6s first-load across 50+ screens), built StayView Gantt timelines & dynamic RBAC (200+ nodes), and cut API traffic by 45%.",
+    "description": "Cloud PMS — Enterprise Multi-Tenant Hotel ERP.\n\nReduced initial bundle size by 62% and first-load time to 1.6 seconds across 50+ screens by introducing route-level code-splitting with React.lazy and Suspense and modularizing the frontend.\n\nBuilt diagnostic and analytics interfaces, including StayView Gantt timelines, multi-night tariff calculations, General Ledger, and Cash/Bank reports; moved 70% of report computation to in-browser processing.\n\nImplemented dynamic RBAC and field-level permissions across 200+ permission nodes, with recursive navigation guards and RxJS session teardown to protect restricted data and user flows.\n\nReduced redundant API traffic by 45% using TanStack React Query v5 caching and AbortSignal cancellation; built an HTML5 Canvas image-compression pipeline reducing uploads by 80% (5 MB to under 500 KB).\n\nDocumented shared components in Storybook with WCAG 2.1 AA accessibility practices and added Playwright E2E and Jest test coverage for critical user flows.",
+    "highlights": [
+      "Reduced initial bundle size by 62% and first-load time to 1.6s across 50+ screens",
+      "Moved 70% of report computation to in-browser processing (StayView Gantt, Ledger, Cash/Bank)",
+      "Implemented dynamic RBAC and field-level permissions across 200+ permission nodes",
+      "Reduced redundant API traffic by 45% with TanStack React Query v5 and AbortSignal",
+      "Built HTML5 Canvas image-compression pipeline reducing uploads by 80% (5 MB to <500 KB)",
+      "Documented components in Storybook (WCAG 2.1 AA) with Playwright E2E & Jest tests"
+    ],
+    "skills": ["React 19", "TypeScript", "TanStack React Query v5", "RxJS", "Storybook", "WCAG 2.1 AA", "Playwright", "Jest"],
+    "current": true,
+    "related_projects": [1, 2, 3, 4]
+  }
+]

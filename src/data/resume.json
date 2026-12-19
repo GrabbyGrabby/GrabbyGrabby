@@ -1,12 +1,13 @@
 {
   "name": "Shivaji Jadhav",
+  "updated": "December 2026",
   "headline": "Full Stack Engineer · React.js · Next.js · TypeScript · PostgreSQL",
   "location": "Pune, India · +91-9673864321",
   "email": "shivajadhav847@gmail.com",
   "links": [
     {
-      "label": "grabbygrabby.github.io/GrabbyGrabby",
-      "url": "https://grabbygrabby.github.io/GrabbyGrabby"
+      "label": "grabbygrabby.github.io",
+      "url": "https://grabbygrabby.github.io"
     },
     {
       "label": "github.com/GrabbyGrabby",
@@ -101,12 +102,11 @@
       "text": "RBAC, Row Level Security, OAuth 2.0, JWT, Seccomp, Bubblewrap"
     }
   ],
-  "education": [
-    {
-      "degree": "Master of Computer Applications (MCA)",
-      "school": "D. Y. Patil Agricultural and Technical University, Kolhapur",
-      "dates": "2024 - 2026",
-      "details": "CGPA: 8.36 (76%)"
-    }
-  ]
+  "education": {
+    "degree": "Master of Computer Applications (MCA)",
+    "institution": "D. Y. Patil Agricultural and Technical University, Kolhapur",
+    "dates": "2024 - 2026",
+    "detail": "CGPA: 8.36 (76%)"
+  },
+  "recognition": "GitHub Developer Program member · Creator of GrabBots (Apache-2.0)"
 }

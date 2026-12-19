@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "title": "GrabBots — Open-Source AI Agent Squad Platform",
+    "link": "https://grabots.fun/",
+    "role": "Creator, sole engineer",
+    "confidential": false,
+    "skills": ["TypeScript", "React 19", "Node.js", "Electron", "Capacitor", "Cloudflare Workers", "D1", "Better Auth", "SQLite", "WebSockets", "MCP"],
+    "description": "Cross-platform open-source AI agent squad platform for Windows, Linux, and Android orchestrating DAG workflows across 68 specialized subagent roles, 20 curated skills, and 300+ connectors/MCP servers.\n\nDeveloped a Cloudflare Workers + D1 control plane and dual WebSocket relays using Noise P-256/AES-GCM and HPKE; implemented Better Auth, OAuth2 OTP flows, and SQLite WAL/FTS5 storage for 50,000+ rows and up to 150 concurrent bots.\n\nHardened execution with Bubblewrap namespaces, seccomp filtering, network allowlists, credential brokering, encrypted vaults, and human-in-the-loop approvals; includes 461 E2E and 42 Electron tests.",
+    "status": "live",
+    "domains": ["AI Agents", "Developer Tools"],
+    "what_i_did": [
+      "Built cross-platform Windows, Linux, and Android agent squad platform",
+      "Developed Cloudflare Workers + D1 control plane and Noise P-256/AES-GCM + HPKE WebSocket relays",
+      "Hardened execution with Bubblewrap, seccomp filtering, encrypted vaults, and HITL approvals",
+      "Shipped with 461 E2E and 42 Electron tests"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "GrabMails — Edge-Serverless Microservices Platform",
+    "link": "https://grabby.qzz.io/",
+    "role": "Creator, sole engineer",
+    "confidential": false,
+    "skills": ["Cloudflare Workers", "Hono", "D1", "KV", "R2", "MCP", "React 19", "Vue 3", "Drizzle ORM", "Amazon SES", "Playwright", "TypeScript"],
+    "description": "Serverless productivity suite covering email, drive, calendar, public booking, and contacts using Cloudflare Workers, Hono, D1, KV, and R2 with custom-domain routing and recurring calendar schedules.\n\nDeveloped an MCP JSON-RPC server and Workers AI Copilot secured with hashed bearer keys; added OAuth 2.0, JWT secret rotation, invite-code RBAC, signed webhooks, and 122 Playwright E2E tests through GitHub Actions.",
+    "status": "live",
+    "domains": ["AI Apps", "Full-Stack"],
+    "what_i_did": [
+      "Built serverless suite covering email, drive, calendar, booking, and contacts",
+      "Developed MCP JSON-RPC server and Workers AI Copilot with hashed bearer keys",
+      "Added OAuth 2.0, JWT rotation, invite-code RBAC, and signed webhooks",
+      "Covered with 122 Playwright E2E tests in GitHub Actions"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "GrabBids — Rank Your Products",
+    "link": "https://grab-bids.vercel.app",
+    "role": "Creator, sole engineer",
+    "confidential": false,
+    "skills": ["TypeScript", "React", "Next.js", "PostgreSQL", "Tailwind CSS", "Vercel"],
+    "description": "Product ranking and discovery platform built with TypeScript, Next.js, React, and PostgreSQL, deployed live on Vercel.",
+    "status": "live",
+    "domains": ["Developer Tools", "Full-Stack"],
+    "what_i_did": [
+      "Built full-stack product ranking and discovery platform",
+      "Deployed and maintained on Vercel at grab-bids.vercel.app"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "MiniDocs — Private Media Optimization SaaS",
+    "link": "https://minidocs-io.vercel.app/",
+    "role": "Creator, sole engineer",
+    "confidential": false,
+    "skills": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "JSZip", "Vercel"],
+    "description": "Browser-based image and video optimization SaaS that processes files in browser memory, achieving up to 85% payload reduction with no server-side file storage.\n\nImplemented batch ZIP export, mobile video normalization, silent-track handling, and an interactive before/after comparison interface.",
+    "status": "live",
+    "domains": ["Developer Tools", "Full-Stack"],
+    "what_i_did": [
+      "Built browser-memory image & video compressor achieving up to 85% payload reduction",
+      "Added batch ZIP export, mobile video normalization, and silent-track handling",
+      "Designed interactive before/after comparison interface"
+    ]
+  }
+]

@@ -21,12 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
+          node-version: 22
+      - run: npm --prefix v3 install --no-audit --no-fund
+      - run: npm --prefix v3 run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./v3/dist
 
   deploy:
     environment:
