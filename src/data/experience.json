@@ -1,0 +1,71 @@
+{
+    "roles": [
+        {
+            "id": "rn-softwares-internship",
+            "company": "RN Softwares & Consultors",
+            "role": "Frontend Developer (React Intern)",
+            "dateLabel": "Jul 2025 → Aug 2026",
+            "track": "Internship",
+            "contribution": "Cloud PMS — Enterprise Multi-Tenant Hotel ERP",
+            "summary": "Worked on Cloud PMS, an enterprise multi-tenant hotel ERP covering 50+ screens in Kolhapur, Maharashtra. Focused on frontend performance, diagnostic analytics interfaces, dynamic RBAC, caching, accessibility, and automated testing.",
+            "metrics": [
+                {
+                    "value": "62%",
+                    "label": "Bundle size cut"
+                },
+                {
+                    "value": "1.6s",
+                    "label": "First-load time"
+                },
+                {
+                    "value": "200+",
+                    "label": "RBAC nodes"
+                },
+                {
+                    "value": "80%",
+                    "label": "Smaller uploads"
+                }
+            ],
+            "sections": [
+                {
+                    "title": "Performance & Architecture",
+                    "body": "Modernized and modularized the frontend across 50+ screens.",
+                    "bullets": [
+                        "Reduced initial bundle size by 62% and first-load time to 1.6 seconds across 50+ screens by introducing route-level code-splitting with React.lazy and Suspense.",
+                        "Reduced redundant API traffic by 45% using TanStack React Query v5 caching and AbortSignal cancellation.",
+                        "Built an HTML5 Canvas image-compression pipeline reducing uploads by 80% (5 MB to under 500 KB)."
+                    ]
+                },
+                {
+                    "title": "Interfaces & Security",
+                    "bullets": [
+                        "Built diagnostic and analytics interfaces including StayView Gantt timelines, multi-night tariff calculations, General Ledger, and Cash/Bank reports; moved 70% of report computation to in-browser processing.",
+                        "Implemented dynamic RBAC and field-level permissions across 200+ permission nodes, with recursive navigation guards and RxJS session teardown."
+                    ]
+                },
+                {
+                    "title": "Accessibility & Testing",
+                    "bullets": [
+                        "Documented shared components in Storybook with WCAG 2.1 AA accessibility practices.",
+                        "Added Playwright E2E and Jest test coverage for critical user flows."
+                    ]
+                }
+            ],
+            "tech": [
+                "React 19",
+                "TypeScript",
+                "TanStack Query",
+                "RxJS",
+                "Storybook",
+                "Playwright",
+                "Jest"
+            ],
+            "links": [
+                {
+                    "label": "Portfolio",
+                    "href": "https://grabbygrabby.github.io/"
+                }
+            ]
+        }
+    ]
+}

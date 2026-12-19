@@ -1,0 +1,58 @@
+{
+    "building": [
+        {
+            "id": "grabbots",
+            "name": "GrabBots",
+            "status": "Live",
+            "tagline": "Open-Source AI Agent Squad Platform",
+            "blurb": "Cross-platform agent platform for Windows, Linux, and Android orchestrating DAG workflows across 68 specialized subagent roles, 20 curated skills, and 300+ connectors/MCP servers.",
+            "how": "Cloudflare Workers + D1 control plane, dual WebSocket relays (Noise P-256/AES-GCM & HPKE), SQLite WAL/FTS5 storage, Bubblewrap + seccomp sandboxing, and 461 E2E + 42 Electron tests.",
+            "metrics": [
+                { "value": "68", "label": "Subagent roles" },
+                { "value": "300+", "label": "MCP connectors" },
+                { "value": "461", "label": "E2E tests" }
+            ],
+            "tech": ["TypeScript", "React 19", "Node.js", "Electron", "Capacitor", "Cloudflare Workers", "SQLite", "MCP"],
+            "liveUrl": "https://grabots.fun/",
+            "repoUrl": "https://github.com/GrabbyGrabby/GrabBots"
+        },
+        {
+            "id": "grabmails",
+            "name": "GrabMails",
+            "status": "Live",
+            "tagline": "Edge-Serverless Microservices Platform",
+            "blurb": "Serverless productivity suite covering email, drive, calendar, public booking, and contacts on Cloudflare Workers, Hono, D1, KV, and R2.",
+            "how": "MCP JSON-RPC server and Workers AI Copilot secured with hashed bearer keys, OAuth 2.0, JWT secret rotation, invite-code RBAC, signed webhooks, and 122 Playwright E2E tests.",
+            "metrics": [
+                { "value": "122", "label": "Playwright tests" },
+                { "value": "5", "label": "Core services" }
+            ],
+            "tech": ["Cloudflare Workers", "Hono", "D1", "KV", "R2", "MCP", "React 19", "Drizzle ORM", "TypeScript"],
+            "liveUrl": "https://grabby.qzz.io/",
+            "repoUrl": "https://github.com/GrabbyGrabby/GrabMails"
+        }
+    ],
+    "shipped": [
+        {
+            "id": "grabbids",
+            "name": "GrabBids",
+            "status": "Live",
+            "tagline": "Rank Your Products",
+            "blurb": "Product ranking and discovery platform built with TypeScript and deployed on Vercel.",
+            "tech": ["TypeScript", "React", "Next.js", "Tailwind CSS", "Vercel"],
+            "liveUrl": "https://grab-bids.vercel.app",
+            "repoUrl": "https://github.com/GrabbyGrabby/GrabBids"
+        },
+        {
+            "id": "minidocs",
+            "name": "MiniDocs",
+            "status": "Live",
+            "tagline": "Private Media Optimization SaaS",
+            "blurb": "Browser-based image and video optimization SaaS achieving up to 85% payload reduction in browser memory with zero server-side storage, batch ZIP export, and before/after comparison.",
+            "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "JSZip", "Vercel"],
+            "liveUrl": "https://minidocs-io.vercel.app/",
+            "repoUrl": "https://github.com/GrabbyGrabby/MiniDocs"
+        }
+    ],
+    "paused": []
+}

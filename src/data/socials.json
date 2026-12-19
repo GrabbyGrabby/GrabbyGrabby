@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Email",
+    "url": "mailto:shivajadhav847@gmail.com"
+  },
+  {
+    "label": "GitHub",
+    "url": "https://github.com/GrabbyGrabby"
+  },
+  {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/grx66y/"
+  },
+  {
+    "label": "GrabBots",
+    "url": "https://grabots.fun/"
+  },
+  {
+    "label": "GrabMails",
+    "url": "https://grabby.qzz.io/"
+  },
+  {
+    "label": "MiniDocs",
+    "url": "https://minidocs-io.vercel.app/"
+  },
+  {
+    "label": "GrabBids",
+    "url": "https://grab-bids.vercel.app"
+  },
+  {
+    "label": "Résumé",
+    "url": "/resume.html"
+  }
+]

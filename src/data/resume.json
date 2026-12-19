@@ -1,0 +1,112 @@
+{
+  "name": "Shivaji Jadhav",
+  "headline": "Full Stack Engineer · React.js · Next.js · TypeScript · PostgreSQL",
+  "location": "Pune, India · +91-9673864321",
+  "email": "shivajadhav847@gmail.com",
+  "links": [
+    {
+      "label": "grabbygrabby.github.io",
+      "url": "https://grabbygrabby.github.io"
+    },
+    {
+      "label": "github.com/GrabbyGrabby",
+      "url": "https://github.com/GrabbyGrabby"
+    },
+    {
+      "label": "linkedin.com/in/grx66y",
+      "url": "https://www.linkedin.com/in/grx66y/"
+    }
+  ],
+  "summary": "Full Stack Engineer and MCA graduate with hands-on experience building enterprise web applications and independent full-stack products using React, Next.js, TypeScript, Node.js, PostgreSQL, Python, and Cloudflare.",
+  "experience": [
+    {
+      "role": "Frontend Developer (React Intern)",
+      "company": "RN Softwares & Consultors, Kolhapur, Maharashtra",
+      "dates": "July 2025 - Aug 2026",
+      "bullets": [
+        "Reduced initial bundle size by 62% and first-load time to 1.6 seconds across 50+ screens by introducing route-level code-splitting with React.lazy and Suspense and modularizing the frontend.",
+        "Built diagnostic and analytics interfaces, including StayView Gantt timelines, multi-night tariff calculations, General Ledger, and Cash/Bank reports; moved 70% of report computation to in-browser processing.",
+        "Implemented dynamic RBAC and field-level permissions across 200+ permission nodes, with recursive navigation guards and RxJS session teardown to protect restricted data and user flows.",
+        "Reduced redundant API traffic by 45% using TanStack React Query v5 caching and AbortSignal cancellation; built an HTML5 Canvas image-compression pipeline reducing uploads by 80% (5 MB to under 500 KB).",
+        "Documented shared components in Storybook with WCAG 2.1 AA accessibility practices and added Playwright E2E and Jest test coverage for critical user flows."
+      ],
+      "tech": "React 19, TypeScript, TanStack React Query v5, RxJS, Storybook, WCAG 2.1 AA, Playwright, Jest"
+    }
+  ],
+  "projects": [
+    {
+      "name": "GrabBots",
+      "label": "Open-Source AI Agent Squad Platform",
+      "url": "https://github.com/GrabbyGrabby/GrabBots",
+      "tech": "TypeScript, React 19, Node.js, Electron, Capacitor, Cloudflare Workers & D1, Better Auth, SQLite, WebSockets, MCP",
+      "bullets": [
+        "Built a cross-platform agent platform for Windows, Linux, and Android orchestrating DAG workflows across 68 specialized subagent roles, 20 curated skills, and 300+ connectors/MCP servers.",
+        "Developed a Cloudflare Workers + D1 control plane and dual WebSocket relays using Noise P-256/AES-GCM and HPKE; implemented Better Auth, OAuth2 OTP flows, and SQLite WAL/FTS5 storage for 50,000+ rows.",
+        "Hardened execution with Bubblewrap namespaces, seccomp filtering, network allowlists, credential brokering, encrypted vaults, and human-in-the-loop approvals; includes 461 E2E and 42 Electron tests."
+      ]
+    },
+    {
+      "name": "GrabMails",
+      "label": "Edge-Serverless Microservices Platform",
+      "url": "https://github.com/GrabbyGrabby/GrabMails",
+      "tech": "Cloudflare Workers, Hono, D1, KV, R2, MCP, React 19, Vue 3, Drizzle ORM, Amazon SES, Playwright, TypeScript",
+      "bullets": [
+        "Built a serverless productivity suite covering email, drive, calendar, public booking, and contacts using Cloudflare Workers, Hono, D1, KV, and R2 with custom-domain routing.",
+        "Developed an MCP JSON-RPC server and Workers AI Copilot secured with hashed bearer keys; added OAuth 2.0, JWT secret rotation, invite-code RBAC, signed webhooks, and 122 Playwright E2E tests."
+      ]
+    },
+    {
+      "name": "GrabBids",
+      "label": "Rank Your Products",
+      "url": "https://github.com/GrabbyGrabby/GrabBids",
+      "tech": "TypeScript, React, Next.js, Tailwind CSS, Vercel",
+      "bullets": [
+        "Built and deployed a product ranking and discovery platform at grab-bids.vercel.app."
+      ]
+    },
+    {
+      "name": "MiniDocs",
+      "label": "Private Media Optimization SaaS",
+      "url": "https://github.com/GrabbyGrabby/MiniDocs",
+      "tech": "Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, JSZip, Vercel",
+      "bullets": [
+        "Built a browser-based image and video optimization SaaS achieving up to 85% payload reduction in browser memory with no server-side file storage.",
+        "Implemented batch ZIP export, mobile video normalization, silent-track handling, and an interactive before/after comparison interface."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages",
+      "text": "JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3"
+    },
+    {
+      "label": "Frontend",
+      "text": "React 19, Next.js 16, Vue 3, Tailwind CSS, ShadCN UI, Storybook, Vite, Framer Motion, GSAP, WebGL, ARIA"
+    },
+    {
+      "label": "Backend & APIs",
+      "text": "Node.js, Express.js, Hono, Cloudflare Workers, REST APIs, GraphQL, WebSockets, MCP"
+    },
+    {
+      "label": "Databases & ORM",
+      "text": "PostgreSQL, SQLite, Cloudflare D1, KV, R2, Drizzle ORM, Supabase (RLS), Redis, MySQL, MongoDB"
+    },
+    {
+      "label": "Testing & DevOps",
+      "text": "Playwright, Vitest, Jest, React Testing Library, Git, GitHub Actions, Docker, AWS (S3, EC2, SES), Cloudflare"
+    },
+    {
+      "label": "Security",
+      "text": "RBAC, Row Level Security, OAuth 2.0, JWT, Seccomp, Bubblewrap"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "school": "D. Y. Patil Agricultural and Technical University, Kolhapur",
+      "dates": "2024 - 2026",
+      "details": "CGPA: 8.36 (76%)"
+    }
+  ]
+}

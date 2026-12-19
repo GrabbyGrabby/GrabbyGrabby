@@ -1,0 +1,98 @@
+{
+  "fetchedAt": "2026-12-19T00:00:00.000Z",
+  "user": "GrabbyGrabby",
+  "projects": [
+    {
+      "name": "GrabBots",
+      "description": "Open-source cross-platform AI agent squad platform for Windows, Linux, and Android orchestrating DAG workflows across 68 specialized subagent roles, 20 curated skills, and 300+ connectors/MCP servers.",
+      "summary": "Open-source AI agent squad platform with BYOS, isolated workspaces, CUA computer control, encrypted relays, and cross-platform releases.",
+      "url": "https://github.com/GrabbyGrabby/GrabBots",
+      "homepage": "https://grabots.fun/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["ai-agents", "electron", "react", "typescript", "cloudflare-workers"],
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "tech": ["TypeScript", "React 19", "Node.js", "Electron", "Capacitor", "Cloudflare Workers", "SQLite", "MCP"],
+      "rank": 0.1,
+      "details": [
+        {
+          "title": "What I built",
+          "bullets": [
+            "Built a cross-platform agent platform for Windows, Linux, and Android, orchestrating DAG workflows across 68 specialized subagent roles, 20 curated skills, and 300+ connectors/MCP servers.",
+            "Developed a Cloudflare Workers + D1 control plane and dual WebSocket relays using Noise P-256/AES-GCM and HPKE; implemented Better Auth, OAuth2 OTP flows, and SQLite WAL/FTS5 storage for 50,000+ rows.",
+            "Hardened execution with Bubblewrap namespaces, seccomp filtering, network allowlists, credential brokering, encrypted vaults, and human-in-the-loop approvals; includes 461 E2E and 42 Electron tests."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GrabMails",
+      "description": "Edge-serverless microservices productivity suite covering email, drive, calendar, public booking, and contacts on Cloudflare Workers, Hono, D1, KV, and R2.",
+      "summary": "Serverless email, drive, calendar, and booking suite with MCP JSON-RPC server, Workers AI Copilot, and 122 Playwright E2E tests.",
+      "url": "https://github.com/GrabbyGrabby/GrabMails",
+      "homepage": "https://grabby.qzz.io/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["cloudflare-workers", "hono", "react", "mcp", "typescript"],
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "tech": ["Cloudflare Workers", "Hono", "D1", "KV", "R2", "MCP", "React 19", "Drizzle ORM", "Playwright"],
+      "rank": 0.2,
+      "details": [
+        {
+          "title": "What I built",
+          "bullets": [
+            "Built a serverless productivity suite covering email, drive, calendar, public booking, and contacts using Cloudflare Workers, Hono, D1, KV, and R2 with custom-domain routing.",
+            "Developed an MCP JSON-RPC server and Workers AI Copilot secured with hashed bearer keys; added OAuth 2.0, JWT secret rotation, invite-code RBAC, signed webhooks, and 122 Playwright E2E tests."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GrabBids",
+      "description": "Rank Your Products — a product ranking and discovery platform built with TypeScript and deployed on Vercel.",
+      "summary": "Product ranking and discovery platform built with TypeScript.",
+      "url": "https://github.com/GrabbyGrabby/GrabBids",
+      "homepage": "https://grab-bids.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["typescript", "nextjs", "react", "vercel"],
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "tech": ["TypeScript", "React", "Next.js", "Tailwind CSS", "Vercel"],
+      "rank": 0.3,
+      "details": [
+        {
+          "title": "What I built",
+          "bullets": [
+            "Built and deployed a product ranking and discovery platform at grab-bids.vercel.app."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MiniDocs",
+      "description": "Private browser-based image and video optimization SaaS achieving up to 85% payload reduction in browser memory with zero server-side file storage.",
+      "summary": "Private media optimization SaaS with batch ZIP export, mobile video normalization, and before/after comparison.",
+      "url": "https://github.com/GrabbyGrabby/MiniDocs",
+      "homepage": "https://minidocs-io.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["nextjs", "react", "typescript", "tailwindcss", "vercel"],
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "JSZip", "Vercel"],
+      "rank": 0.4,
+      "details": [
+        {
+          "title": "What I built",
+          "bullets": [
+            "Built a browser-based image and video optimization SaaS that processes files in browser memory, achieving up to 85% payload reduction with no server-side file storage.",
+            "Implemented batch ZIP export, mobile video normalization, silent-track handling, and an interactive before/after comparison interface."
+          ]
+        }
+      ]
+    }
+  ]
+}
