@@ -302,7 +302,7 @@ def arrow(x: float, y: float, size: float, color: str, width: float = 1.6) -> st
 
 # ---------------------------------------------------------------- pieces
 
-LANGS = ["Go", "Rust", "TypeScript", "Python", "Svelte", "Elixir"]
+LANGS = ["React", "Next.js", "Python", "TypeScript", "PostgreSQL"]
 
 
 def hero() -> None:
@@ -361,18 +361,18 @@ def hero() -> None:
           f'<circle cx="{wx + 27}" cy="{wy + 51}" r="3.6" fill="none" stroke="#9aa3af" stroke-width="1.2"/>')
     s.text(wx + 37, wy + 54.5, "Search", size=9.5, fill="#9aa3af")
     s.text(wx + 16, wy + 82, "OVERVIEW", font="bold", size=7.5, fill="#9aa3af", tracking=0.9)
-    for i, item in enumerate(["Infrastructure", "MYND Ecosystem", "Deep Tech"]):
+    for i, item in enumerate(["GrabBots", "GrabMails", "MiniDocs"]):
         yy = wy + 101 + i * 19
         s.add(f'<rect x="{wx + 16}" y="{yy - 8}" width="9" height="9" rx="2.5" fill="none" stroke="#6b7280" stroke-width="1.2"/>')
         s.text(wx + 33, yy, item, size=10, fill="#374151")
     mx = wx + 168
     x = mx
-    x += s.text(x, wy + 27, "Projects  /  Infrastructure  /  ", size=10.5, fill="#9aa3af")
-    s.text(x, wy + 27, "The Forge", font="bold", size=10.5, fill=INK)
+    x += s.text(x, wy + 27, "Projects  /  AI Agents  /  ", size=10.5, fill="#9aa3af")
+    s.text(x, wy + 27, "GrabBots", font="bold", size=10.5, fill=INK)
     s.pill(wx + ww - 150, wy + 13, "AI AGENT ORCHESTRATION", h=18, size=7.5, fill="#eef2ff", color=BLUE, tracking=0.6)
     s.add(f'<rect x="{mx}" y="{wy + 54}" width="{ww - 186}" height="34" rx="8" fill="#fff" stroke="#e7e9ee"/>')
-    s.text(mx + 14, wy + 75.5, "the-forge", font="bold", size=11.5, fill=INK)
-    s.pill(mx + 78, wy + 62, "182K+ LINES OF GO", h=18, size=7.5, fill="#f1f3f5", color="#4b5563", tracking=0.6)
+    s.text(mx + 14, wy + 75.5, "grabbots", font="bold", size=11.5, fill=INK)
+    s.pill(mx + 78, wy + 62, "OPEN-SOURCE AI SQUAD", h=18, size=7.5, fill="#f1f3f5", color="#4b5563", tracking=0.6)
     s.pill(wx + ww - 122, wy + 61, "Built from scratch", h=20, size=8.5, fill=INK, color=WHITE, tracking=0)
     for i, (num, cap) in enumerate([("232", "packages"), ("164", "commands"), ("24/7", "agents")]):
         tx = mx + i * 150
