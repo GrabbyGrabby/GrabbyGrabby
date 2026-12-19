@@ -9,7 +9,6 @@ import { notes } from '../data/notes';
 import { startSwarm } from '../lib/swarm';
 import { siteMd } from '../lib/markdown';
 import { CopyButton, siteRoot } from './CopyButton';
-import { resumeLink } from './ProjectOverlay';
 import { Icon } from './Icon';
 
 const WORD = 'Grabby';
@@ -49,7 +48,6 @@ export function Footer() {
           <div><dt className="mono">Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
           <div><dt className="mono">Elsewhere</dt><dd className="foot-links">
             {person.socials.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noreferrer"><Icon k={s.label} />{s.label}</a>)}
-            <Link to={resumeLink}><Icon k="Résumé" />Résumé</Link>
           </dd></div>
         </dl>
       </div>

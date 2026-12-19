@@ -24,8 +24,8 @@
 .scroll-dot i { position: absolute; top: 0; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #0d0d12; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75); opacity: 0.4; /* dark dot, light ring: reads on any section without mix-blend-mode, which cost scroll frames */ transition: opacity 0.4s var(--ease); will-change: transform; }
 .scroll-dot.on i { opacity: 0.95; }
 .ov-sheet .scroll-dot { position: absolute; top: 76px; }
-html { background: var(--paper); color: var(--ink); }
-body { margin: 0; font: 400 1rem/1.55 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { background: var(--paper); color: var(--ink); overflow-x: clip; }
+body { margin: 0; font: 400 1rem/1.55 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
@@ -58,7 +58,13 @@ h1, h2, h3, p { margin: 0; }
 .nav-sound.is-off { opacity: 0.55; }
 .nav-cta { height: 38px; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; background: var(--blue); font: 600 0.9rem var(--text); white-space: nowrap; transition: background-color 0.3s var(--ease); }
 .nav-cta:hover { background: #4a63ff; }
-@media (max-width: 640px) { .nav nav a, .nav-mark { padding: 0.5rem 0.6rem; } .nav-cta { padding: 0 0.8rem; font-size: 0.82rem; } }
+@media (max-width: 640px) {
+  .nav { max-width: calc(100vw - 1.25rem); padding: 0.25rem; gap: 0.1rem; }
+  .nav-mark { padding: 0.4rem 0.55rem; font-size: 0.88rem; }
+  .nav nav a { padding: 0.4rem 0.5rem; font-size: 0.8rem; }
+  .nav-sound { width: 32px; height: 32px; flex-shrink: 0; }
+  .nav-cta { height: 32px; padding: 0 0.7rem; font-size: 0.78rem; }
+}
 
 /* ---------- Page curtain ---------- */
 .curtain { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--blue); color: #fff; visibility: hidden; pointer-events: none; }
@@ -71,7 +77,7 @@ h1, h2, h3, p { margin: 0; }
 .h-meta { grid-column: 1; justify-self: start; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.2rem 0.9rem; font-size: clamp(0.95rem, 1vw, 1.15rem); }
 .h-meta img { grid-row: span 2; width: 44px; height: auto; }
 .h-status { white-space: nowrap; } /* the dot never wraps away from its label */
-.h-stack { grid-row: 2 / 4; align-self: end; display: flex; flex-direction: column; margin: 0 0 calc(var(--hero-gap) - 0.025em) -0.03em; font: 400 min(43vh, 29vw, calc((100vw - 2 * var(--pad) - 28rem) * 0.55), calc((100dvh - 9rem - var(--hero-gap)) / 1.75))/0.8 var(--display); text-transform: uppercase; }
+.h-stack { grid-row: 2 / 4; align-self: end; display: flex; flex-direction: column; margin: 0 0 calc(var(--hero-gap) - 0.025em) -0.02em; font: 400 min(28vh, 17vw, calc((100vw - 2 * var(--pad) - 28rem) * 0.34), calc((100dvh - 9rem - var(--hero-gap)) / 1.85))/0.82 var(--display); text-transform: uppercase; max-width: 100%; }
 /* The size also follows the left column (the page minus the 26rem fact column and the 2rem gap): VASU is ~1.75em wide, so it always fits. */
 .h-line { display: block; overflow: hidden; white-space: nowrap; }
 .h-line > span { display: inline-block; }
@@ -121,7 +127,13 @@ h1, h2, h3, p { margin: 0; }
 .h-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .h-hero .btn--solid { background: #fff; border-color: #fff; color: var(--ink); }
 @media (max-width: 900px) {
-  .h-hero { height: auto; min-height: 100dvh; grid-template-columns: 1fr; grid-template-rows: none; align-content: start; padding-top: 6rem; row-gap: 2rem; } .h-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.6rem; } .h-stack { grid-row: auto; margin-top: 3rem; margin-bottom: 0; font-size: 43vw; } .h-facts, .h-side { grid-column: 1; grid-row: auto; margin-top: 0; padding-bottom: 2rem; }
+  .h-hero { height: auto; min-height: 100dvh; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; padding: 5.5rem 1.25rem 2.5rem; row-gap: 1.5rem; overflow-x: clip; }
+  .h-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.5rem 0.85rem; font-size: 0.78rem; }
+  .h-stack { grid-row: auto; margin: 1.5rem 0 0; font-size: clamp(3.75rem, 22.5vw, 9.5rem); line-height: 0.84; max-width: 100%; overflow: hidden; }
+  .h-line { max-width: 100%; }
+  .h-facts, .h-side { grid-column: 1; grid-row: auto; margin-top: 0; padding-bottom: 1rem; min-width: 0; max-width: 100%; }
+  .h-line-copy { font-size: clamp(1.5rem, 6.4vw, 2.5rem); line-height: 0.98; overflow-wrap: break-word; max-width: 100%; }
+  .h-facts > div { grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; }
 }
 
 /* Mascot: poke for a fact, drag and it springs back. */

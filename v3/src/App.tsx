@@ -19,7 +19,6 @@ import { NotFound } from './pages/NotFound';
 import { GateLab } from './pages/GateLab';
 import { lenis, useSmooth } from './lib/smooth';
 import { stopSwarm, swarmPage } from './lib/swarm';
-import { nextTabMood, startTabMoods } from './lib/tab-mood';
 import { startSound } from './lib/sound';
 import { startTraffic } from './lib/traffic';
 import { ScrollDot } from './components/ScrollDot';
@@ -50,7 +49,6 @@ export default function App() {
     if (background === shownPath.current) return;
     const swap = () => {
       stopSwarm(); // the old page is leaving: its run ends here
-      nextTabMood();
       shownPath.current = background;
       setShown(background);
       lenis?.scrollTo(0, { immediate: true });
@@ -71,7 +69,6 @@ export default function App() {
   useEffect(() => swarmPage(shownPath.current), []); // the router's path (without the base path)
 
 
-  useEffect(startTabMoods, []);
   useEffect(startSound, []);
   useEffect(startTraffic, []); // visitor counter: one view per load, a check-in every 30 s on any page
 

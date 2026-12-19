@@ -1,5 +1,4 @@
 import { Heatmap } from '../components/Heatmap';
-import { Mascot } from '../components/Mascot';
 import { Link } from 'react-router-dom';
 import { openSource, person, principles } from '../content';
 import { examples } from '../data/work';
@@ -11,7 +10,7 @@ import experience from '../data/experience.json';
 export function AboutPage() {
   return (
     <div className="about">
-      <section className="ab-hero">
+      <section className="ab-hero" style={{ gridTemplateColumns: '1fr' }}>
         <div>
           <h1>About {person.nickname}</h1>
           <p className="ab-lede">{person.intro}</p>
@@ -20,7 +19,6 @@ export function AboutPage() {
             <span key={project.slug}>{i === 0 ? '' : i === examples.length - 1 ? ' and ' : ', '}<ProjectLink slug={project.slug}>{product}</ProjectLink> for {label}</span>
           ))}.</p>
         </div>
-        <Mascot />
       </section>
       <section className="ab-sec"><h2>On GitHub</h2><Heatmap /></section>
       <section className="ab-sec">

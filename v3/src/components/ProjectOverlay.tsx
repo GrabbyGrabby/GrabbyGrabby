@@ -6,17 +6,13 @@ import { type Work, featuredWork, work, GROUPS } from '../data/work';
 import { lenis } from '../lib/smooth';
 import { ProjectBody } from './ProjectBody';
 import { ExperienceBody, ROLE_COLOR, roles } from './ExperienceBody';
-import { ResumeBody } from './ResumeBody';
 import { ScrollDot } from './ScrollDot';
 import { play } from '../lib/sound';
 import { projectMd, roleMd } from '../lib/markdown';
 import { CopyButton, siteRoot } from './CopyButton';
-import { asset } from '../lib/asset';
 import { Icon } from './Icon';
 
 export const roleLink = (id: number) => ({ search: `?x=${id}` });
-/** ?resume opens the résumé in the same sheet. */
-export const resumeLink = '?resume';
 
 type Item = { key: string; title: string; color: string };
 
@@ -26,7 +22,7 @@ export function ProjectOverlay({ project: w, background }: { project?: Work; bac
   const navigate = useNavigate();
   const params = new URLSearchParams(search);
   const role = !w ? roles.find((r) => String(r.id) === params.get('x')) : undefined;
-  const resume = !w && !role && params.has('resume');
+  const resume = false;
   const root = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -113,22 +109,18 @@ export function ProjectOverlay({ project: w, background }: { project?: Work; bac
         <div className="ov-bar">
           <span className="mono">{label}{i >= 0 && ` · ${i + 1} / ${pool.length}`}</span>
           <div className="ov-actions">
-            {resume ? <a className="ov-copy" href={asset('resume.pdf')} download="Vasudev-Siddh-Resume.pdf">Download PDF</a> : <>
-              <CopyButton className="ov-copy" label="Copy" text={() => (w ? projectMd(w, siteRoot()) : roleMd(role!))} />
-              <button type="button" onClick={() => go(-1)} aria-label="Previous project"><Icon k="Prev" size={18} /></button>
-              <button type="button" onClick={() => go(1)} aria-label="Next project"><Icon k="Next" size={18} /></button>
-            </>}
+            <CopyButton className="ov-copy" label="Copy" text={() => (w ? projectMd(w, siteRoot()) : roleMd(role!))} />
+            <button type="button" onClick={() => go(-1)} aria-label="Previous project"><Icon k="Prev" size={18} /></button>
+            <button type="button" onClick={() => go(1)} aria-label="Next project"><Icon k="Next" size={18} /></button>
             <button type="button" ref={closeBtn} onClick={close} aria-label="Close">✕</button>
           </div>
         </div>
         <div className="ov-scroll" ref={scroller} data-lenis-prevent>
-          {resume ? <ResumeBody /> : <>
-            {w ? <ProjectBody w={w} /> : <ExperienceBody r={role!} />}
-            <button type="button" className="ov-next" onClick={() => go(1)} style={{ ['--field' as string]: next.color }}>
-              <span className="mono">Next →</span>
-              <strong>{next.title}</strong>
-            </button>
-          </>}
+          {w ? <ProjectBody w={w} /> : <ExperienceBody r={role!} />}
+          <button type="button" className="ov-next" onClick={() => go(1)} style={{ ['--field' as string]: next.color }}>
+            <span className="mono">Next →</span>
+            <strong>{next.title}</strong>
+          </button>
         </div>
         <ScrollDot target={scroller} />
       </div>

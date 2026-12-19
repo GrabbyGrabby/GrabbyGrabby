@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "GrabBots — Open-Source AI Agent Squad Platform",
+    "title": "GrabBots",
     "link": "https://grabots.fun/",
     "role": "Creator, sole engineer",
     "confidential": false,
@@ -18,7 +18,7 @@
   },
   {
     "id": 2,
-    "title": "GrabMails — Edge-Serverless Microservices Platform",
+    "title": "GrabMails",
     "link": "https://grabby.qzz.io/",
     "role": "Creator, sole engineer",
     "confidential": false,
@@ -35,7 +35,7 @@
   },
   {
     "id": 3,
-    "title": "GrabBids — Rank Your Products",
+    "title": "GrabBids",
     "link": "https://grab-bids.vercel.app",
     "role": "Creator, sole engineer",
     "confidential": false,
@@ -50,7 +50,7 @@
   },
   {
     "id": 4,
-    "title": "MiniDocs — Private Media Optimization SaaS",
+    "title": "MiniDocs",
     "link": "https://minidocs-io.vercel.app/",
     "role": "Creator, sole engineer",
     "confidential": false,

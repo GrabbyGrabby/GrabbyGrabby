@@ -1,29 +1,15 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { person } from '../content';
-import { MOODS } from '../lib/moods';
-import { moodIcon } from '../lib/tab-mood';
 import { setSound, soundOn } from '../lib/sound';
 import { lenis } from '../lib/smooth';
 
 export function Nav() {
   const [sound, setSoundState] = useState(soundOn);
   const { pathname } = useLocation();
-  // The mascot by the name changes mood every time the visitor clicks something clickable (never the same twice).
-  // startTabMoods() has already loaded all nine small pictures, so every swap is instant.
-  const [mood, setMood] = useState(0);
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!(e.target as Element).closest?.('a, button, [role="button"], summary, label, select')) return;
-      setMood((i) => (i + 1 + Math.floor(Math.random() * (MOODS.length - 1))) % MOODS.length);
-    };
-    addEventListener('click', onClick, true);
-    return () => removeEventListener('click', onClick, true);
-  }, []);
   return (
     <header className="nav">
-      {/* Already home: the route doesn't change, so glide back up to the hero instead. */}
-      <Link to="/" className="nav-mark" aria-label="Shivaji Jadhav, home" onClick={() => { if (pathname === '/') lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); }}><img src={moodIcon(MOODS[mood])} alt="" width={28} height={28} /><span className="nav-name">Shivaji Jadhav</span></Link>
+      <Link to="/" className="nav-mark" aria-label="Shivaji Jadhav, home" onClick={() => { if (pathname === '/') lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }); }}><span className="nav-name">Shivaji Jadhav</span></Link>
       <nav aria-label="Pages">
         <NavLink to="/projects">Projects</NavLink>
         <NavLink to="/about">About</NavLink>

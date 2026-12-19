@@ -10,7 +10,6 @@ import experience from '../data/experience.json';
 import { roleLink } from '../components/ProjectOverlay';
 import { dateRange } from '../components/ExperienceBody';
 import { person } from '../content';
-import { asset } from '../lib/asset';
 import { useTraffic } from '../lib/traffic';
 import { Icon } from '../components/Icon';
 
@@ -48,7 +47,7 @@ export function Home() {
   return (
     <div className="home" ref={root}>
       <section className="h-hero">
-        <p className="mono h-meta"><img src={asset('favicon-64.png')} alt="" width={64} height={64} /><span className="h-who">{person.name} ({person.nickname}) · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
+        <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
           {/* Hover, focus or tap: every way to reach me (the black-and-white site's "Let's talk" panel). */}
           <button type="button" className="h-pop-btn" aria-controls="h-contact"><i className="h-dot" />Open to work</button>
           <span className="h-card h-contact" id="h-contact" role="group" aria-label="Contact" data-swarm-skip>
