@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://grabbys-portfolio.vercel.app/"><img src="assets/hero.svg" width="100%" alt="Shivaji Jadhav — Fullstack Engineer · Pune, India. React · Next.js · Python · TypeScript · PostgreSQL." /></a>
+<a href="https://grabbygrabby.github.io/GrabbyGrabby/"><img src="assets/hero.svg" width="100%" alt="Shivaji Jadhav — Fullstack Engineer · Pune, India. React · Next.js · Python · TypeScript · PostgreSQL." /></a>
 
 <br/>
 
-<a href="https://grabbys-portfolio.vercel.app/"><img src="assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>
+<a href="https://grabbygrabby.github.io/GrabbyGrabby/"><img src="assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>
 <a href="https://grabots.fun"><img src="assets/btn-grabbots.svg" height="36" alt="grabots.fun" /></a>
 <a href="https://github.com/GrabbyGrabby"><img src="assets/btn-github.svg" height="36" alt="GitHub" /></a>
 <a href="https://www.linkedin.com/in/grx66y/"><img src="assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>
