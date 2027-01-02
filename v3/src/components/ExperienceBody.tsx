@@ -13,7 +13,7 @@ export function ExperienceBody({ r }: { r: Role }) {
   const related = r.related_projects.map((id) => work.find((w) => w.id === id)).filter((w) => !!w);
   return (
     <>
-      <header className="case-hero case-hero--light" style={{ ['--field' as string]: ROLE_COLOR[r.id] ?? '#ffffff' }}>
+      <header className="case-hero case-hero--exp">
         <div className="exp-pills">
           <span className="exp-pill"><Briefcase size={13} strokeWidth={2} aria-hidden="true" />Experience</span>
           <span className="exp-pill"><Calendar size={13} strokeWidth={2} aria-hidden="true" />{dateRange(r.display_date)}</span>
