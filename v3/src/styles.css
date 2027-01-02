@@ -238,8 +238,6 @@ html.dark .theme-sun { display: block; }
 
 /* Selected work rail + tactile Framer Motion cards */
 .m-card { position: relative; will-change: transform; transform-style: preserve-3d; }
-.m-card-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity 0.28s var(--ease); }
-.m-card:hover .m-card-glare { opacity: 1; }
 .card-arrow { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid rgb(13 13 18 / 0.24); font: 600 0.95rem/1 var(--text); transition: transform 0.35s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease); }
 .m-card:hover .card-arrow { transform: translate(3px, -3px); background: var(--card-ink); border-color: var(--card-ink); color: var(--field, #fff); }
 .h-work { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 5.5rem var(--pad) 2.5rem; overflow: hidden; background: var(--paper); }
@@ -248,8 +246,7 @@ html.dark .theme-sun { display: block; }
 .rail-track { display: flex; gap: 1.2rem; width: max-content; will-change: transform; padding-block: 0.75rem; }
 .rail-slot { flex: none; will-change: transform; }
 .rail-card-shell { border-radius: 20px; }
-.rail-card { position: relative; display: flex; flex-direction: column; width: min(78vw, 540px); height: calc(100svh - 14rem); padding: 1.6rem; border-radius: 20px; background: var(--field); color: var(--card-ink); text-decoration: none; box-shadow: 0 10px 30px rgb(0 0 0 / 0.12); overflow: hidden; transition: box-shadow 0.4s var(--ease); }
-.rail-card:hover { box-shadow: 0 28px 60px rgb(0 0 0 / 0.24); }
+.rail-card { position: relative; display: flex; flex-direction: column; width: min(78vw, 540px); height: calc(100svh - 14rem); padding: 1.6rem; border-radius: 20px; background: var(--field); color: var(--card-ink); text-decoration: none; overflow: hidden; }
 .rail-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .rail-card h3 { margin-top: 1.2rem; font: 400 clamp(1.7rem, 2.6vw, 2.4rem)/0.95 var(--display); text-transform: uppercase; }
 .rail-card > p { margin-top: 0.8rem; max-width: 46ch; font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -514,8 +511,7 @@ html.dark .gate-form select {
 .pj-tile-slot { grid-column: span 2; display: flex; }
 .pj-tile-slot.is-big { grid-column: span 3; min-height: 34rem; }
 .pj-tile-shell { flex: 1; display: flex; border-radius: 20px; }
-.pj-tile { flex: 1; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem; border-radius: 20px; background: var(--field); color: var(--card-ink); text-decoration: none; overflow: hidden; box-shadow: 0 10px 28px rgb(0 0 0 / 0.1); transition: box-shadow 0.45s var(--ease); }
-.pj-tile:hover { box-shadow: 0 28px 56px rgb(0 0 0 / 0.22); }
+.pj-tile { flex: 1; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.5rem; border-radius: 20px; background: var(--field); color: var(--card-ink); text-decoration: none; overflow: hidden; }
 .pj-tile h2 { font: 400 clamp(1.5rem, 2.2vw, 2.1rem)/0.95 var(--display); text-transform: uppercase; }
 .pj-tile.is-big h2 { font-size: clamp(2rem, 3.2vw, 3.2rem); }
 .pj-tile > p:not(.pj-fact) { max-width: 52ch; font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
