@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useRef, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -30,7 +30,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Home() {
   const root = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
+  const hoverSuppressed = useRef(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const traffic = useTraffic(); // the site-wide counter, shared with the paper portfolio
+
+  useEffect(() => {
+    if (!contactOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!statusRef.current?.contains(e.target as Node)) setContactOpen(false);
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') setContactOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [contactOpen]);
 
   useGSAP(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -48,14 +67,33 @@ export function Home() {
   return (
     <div className="home" ref={root}>
       <section className="h-hero">
-        <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
-          <button type="button" className="h-status-pill" aria-controls="h-contact">
-            <span className="h-status-main"><Icon k="Briefcase" size={15} /><span>open to work</span></span>
+        <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span
+          ref={statusRef}
+          className={`h-status h-pop${contactOpen ? ' is-open' : ''}`}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !hoverSuppressed.current) setContactOpen(true); }}
+          onPointerLeave={() => { hoverSuppressed.current = false; setContactOpen(false); }}
+        >
+          <button
+            type="button"
+            className="h-status-pill"
+            aria-controls="h-contact"
+            aria-expanded={contactOpen}
+            onClick={() => {
+              if (contactOpen) {
+                hoverSuppressed.current = true;
+                setContactOpen(false);
+              } else {
+                hoverSuppressed.current = false;
+                setContactOpen(true);
+              }
+            }}
+          >
+            <span className="h-status-main">open to work</span>
             <span className="h-status-caret" aria-hidden="true"><Icon k="ChevronDown" size={14} /></span>
           </button>
           <span className="h-card h-contact" id="h-contact" role="group" aria-label="Contact" data-swarm-skip>
-            {CONTACTS.map((c) => <Link key={c.url} to={c.url} {...c.ext}><i><Icon k={c.icon} size={17} /></i><span>{c.label}</span><em>{c.handle}</em></Link>)}
-            <Link to="/projects" className="h-contact-foot"><span>all projects</span><em>{featuredWork.length} shipped</em></Link>
+            {CONTACTS.map((c) => <Link key={c.url} to={c.url} {...c.ext} onClick={() => setContactOpen(false)}><i><Icon k={c.icon} size={17} /></i><span>{c.label}</span><em>{c.handle}</em></Link>)}
+            <Link to="/projects" className="h-contact-foot" onClick={() => setContactOpen(false)}><span>all projects</span><em>{featuredWork.length} shipped</em></Link>
           </span>
         </span></p>
         <h1 className="h-stack" aria-label={person.name}>
