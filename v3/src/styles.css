@@ -24,9 +24,10 @@
   --card-ink: #0d0d12;
   --paper: #f6f5f1;
   --surface: #ffffff;
-  --exp-bg: #e9edf4;
-  --exp-border: rgb(13 13 18 / 0.1);
-  --exp-shadow: 0 -20px 50px rgb(13 13 18 / 0.08);
+  --exp-bg: #0e1018;
+  --exp-ink: #f3f4f6;
+  --exp-border: rgb(255 255 255 / 0.12);
+  --exp-shadow: 0 -24px 60px rgb(13 13 18 / 0.18);
   --pill-bg: #0d0d12;
   --pill-ink: #ffffff;
   --pill-div: rgb(255 255 255 / 0.18);
@@ -52,7 +53,7 @@
   --rn-ink: #f5f6fb;
   --rn-muted: rgb(245 246 251 / 0.72);
   --rn-accent: #c7d2fe;
-  --rn-border: rgb(255 255 255 / 0.12);
+  --rn-border: rgb(255 255 255 / 0.18);
   --heat-0: rgb(13 13 18 / 0.08);
   --heat-1: #f7b4b4;
   --heat-2: #ef5a5a;
@@ -98,6 +99,7 @@ html.dark {
   --paper: #0b0c10;
   --surface: #13151d;
   --exp-bg: #141722;
+  --exp-ink: #f3f4f6;
   --exp-border: rgb(255 255 255 / 0.1);
   --exp-shadow: 0 -24px 60px rgb(0 0 0 / 0.42);
   --pill-bg: #ffffff;
@@ -319,34 +321,8 @@ html.dark .theme-sun { display: block; }
 
 /* About teaser with the contribution graph */
 .h-hero { z-index: 1; transform-origin: 50% 100%; }
-.h-exp, .h-stack-sec, .h-about { position: relative; z-index: 2; }
-.h-exp { padding: var(--sec) var(--pad); background: var(--exp-bg); color: var(--ink); border-radius: 28px 28px 0 0; border-top: 1px solid var(--exp-border); box-shadow: var(--exp-shadow); /* slides up over the hero */ }
-
-/* ---------- Tech stack + Spotify last played ---------- */
-.h-stack-sec { padding: var(--sec) var(--pad); background: var(--surface); color: var(--ink); border-top: 1px solid var(--line); }
-.h-stack-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; margin-bottom: 2.5rem; }
-.h-stack-head .sec-head { margin-bottom: 0; }
-.tech-grid { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
-.tech-tile { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); cursor: default; transition: transform 0.25s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.25s var(--ease), background-color 0.22s var(--ease); }
-.tech-tile:hover, .tech-tile:focus-visible { transform: translateY(-4px); color: var(--brand); border-color: var(--brand); background: var(--surface); box-shadow: 0 12px 26px rgb(0 0 0 / 0.12); outline: none; }
-html.dark .tech-tile[aria-label='Next.js 16']:hover, html.dark .tech-tile[aria-label='Next.js 16']:focus-visible { color: #ffffff; border-color: rgb(255 255 255 / 0.7); }
-.tech-tip { position: absolute; top: calc(100% + 0.45rem); left: 50%; padding: 0.28rem 0.62rem; border-radius: 999px; background: var(--pill-bg); color: var(--pill-ink); font: 500 0.72rem/1.1 var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -4px) scale(0.95); transition: opacity 0.18s var(--ease), transform 0.22s var(--ease); z-index: 6; box-shadow: 0 6px 16px rgb(0 0 0 / 0.16); }
-.tech-tile:hover .tech-tip, .tech-tile:focus-visible .tech-tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
-@media (max-width: 640px) { .tech-tile { width: 52px; height: 52px; border-radius: 14px; } }
-
-.sp-card { display: inline-flex; align-items: center; gap: 0.9rem; max-width: 24rem; min-width: 0; padding: 0.75rem 1.05rem 0.75rem 0.75rem; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); text-decoration: none; transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
-.sp-card:hover, .sp-card:focus-visible { transform: translateY(-2px); border-color: #1db954; box-shadow: 0 12px 26px rgb(0 0 0 / 0.1); }
-.sp-art { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: rgb(29 185 84 / 0.14); color: #1db954; overflow: hidden; }
-.sp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sp-copy { display: grid; gap: 0.12rem; min-width: 0; }
-.sp-kicker { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.7rem/1.2 var(--text); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.sp-copy strong { font: 600 0.9rem/1.25 var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-sub { font: 400 0.76rem/1.25 var(--text); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sp-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-.sp-bars i { width: 2px; height: 100%; border-radius: 1px; background: #1db954; animation: sp-eq 0.9s ease-in-out infinite; }
-.sp-bars i:nth-child(2) { animation-delay: 0.2s; }
-.sp-bars i:nth-child(3) { animation-delay: 0.4s; }
-@keyframes sp-eq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.h-exp, .h-about { position: relative; z-index: 2; }
+.h-exp { padding: var(--sec) var(--pad); background: var(--exp-bg); color: var(--exp-ink); border-radius: 28px 28px 0 0; border-top: 1px solid var(--exp-border); box-shadow: var(--exp-shadow); /* slides up over the hero */ }
 .exp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
 .exp-row { position: relative; display: grid; grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.4fr) 8rem; gap: 2rem; align-items: baseline; padding: 2.2rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: padding 0.4s var(--ease), background-color 0.4s var(--ease), transform 0.35s var(--ease); }
 .exp-row:hover { padding-left: 1rem; background: var(--paper); }

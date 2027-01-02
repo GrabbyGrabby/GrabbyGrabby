@@ -5,8 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Rail } from '../components/Rail';
 import { Heatmap } from '../components/Heatmap';
-import { TechStack } from '../components/TechStack';
-import { SpotifyCard } from '../components/SpotifyCard';
 import { featuredWork } from '../data/work';
 import experience from '../data/experience.json';
 import { roleLink } from '../components/ProjectOverlay';
@@ -125,17 +123,6 @@ export function Home() {
           </header>
           <Rail items={featuredWork} />
         </div>
-      </section>
-
-      <section className="h-stack-sec">
-        <div className="h-stack-head">
-          <div className="sec-head">
-            <h2>Stack</h2>
-            <p>Hover an icon to reveal the tool.</p>
-          </div>
-          <SpotifyCard />
-        </div>
-        <TechStack />
       </section>
 
       <section className="h-about">
