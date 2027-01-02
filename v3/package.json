@@ -19,7 +19,8 @@
     "ogl": "^1.0.11",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.4",
+    "theme-fx": "https://codeload.github.com/SiddDevZ/theme-fx/tar.gz/1e4bc8b27f0e9c7e1ba8c450c3d0b3049199e0b0"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
