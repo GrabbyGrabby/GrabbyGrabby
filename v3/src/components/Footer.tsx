@@ -37,7 +37,6 @@ export function Footer() {
           </div>
         </div>
         <dl className="foot-sheet">
-          <div><dt className="mono">Status</dt><dd><span className="foot-status-pill">Open to work</span> full-stack &amp; AI engineering roles</dd></div>
           <div><dt className="mono">Based in</dt><dd>Pune, India · <IstClock /> IST</dd></div>
           <div><dt className="mono">Expertise</dt><dd className="foot-links">
             {topics.map(({ path, heading }) => <Link key={path} to={path}>{heading}</Link>)}

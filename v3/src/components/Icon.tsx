@@ -12,6 +12,9 @@ const LINES: Record<string, string> = {
   'Résumé': 'M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Zm-.5 0v6h6M16 13H8M16 17H8M10 9H8',
   // A project's own link (not code, not a video) and the sheet's previous / next.
   Link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+  Open: 'M7 17 17 7M8 7h9v9',
+  Briefcase: 'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Z',
+  ChevronDown: 'm6 9 6 6 6-6',
   Prev: 'm15 18-6-6 6-6',
   Next: 'm9 18 6-6-6-6',
 };

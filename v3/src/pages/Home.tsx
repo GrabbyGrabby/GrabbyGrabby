@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Rail } from '../components/Rail';
 import { Heatmap } from '../components/Heatmap';
+import { TechStack } from '../components/TechStack';
+import { SpotifyCard } from '../components/SpotifyCard';
 import { featuredWork } from '../data/work';
 import experience from '../data/experience.json';
 import { roleLink } from '../components/ProjectOverlay';
@@ -17,9 +19,10 @@ const n = (x: number) => x.toLocaleString('en-US');
 // Every way to reach me, one list for the hero row and the "Let's talk" card. Each takes a project colour in turn
 // (the footer letters' order), shown as the tile behind its icon on hover.
 const CONTACTS = [
-  { label: 'Email', icon: 'Email', url: `mailto:${person.email}`, handle: person.email },
-  ...person.socials.map((x) => ({ label: x.label, icon: x.label, url: x.url, handle: x.url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') })),
-  { label: 'GrabBots', icon: 'Open', url: 'https://grabots.fun/', handle: 'grabots.fun' },
+  { label: 'email', icon: 'Email', url: `mailto:${person.email}`, handle: person.email },
+  { label: 'github', icon: 'GitHub', url: 'https://github.com/GrabbyGrabby', handle: 'GrabbyGrabby' },
+  { label: 'linkedin', icon: 'LinkedIn', url: 'https://www.linkedin.com/in/grx66y/', handle: 'in/grx66y' },
+  { label: 'grabbots', icon: 'Open', url: 'https://grabots.fun/', handle: 'grabots.fun' },
 ].map((c, i) => ({ ...c, color: featuredWork[i % featuredWork.length].color, ext: c.url.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {} }));
 /** Escape closes a hero pop-over (they open on hover or focus). */
 const blurOnEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') (document.activeElement as HTMLElement | null)?.blur(); };
@@ -48,11 +51,13 @@ export function Home() {
     <div className="home" ref={root}>
       <section className="h-hero">
         <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
-          <button type="button" className="h-pop-btn h-status-pill" aria-controls="h-contact">Open to work</button>
+          <button type="button" className="h-status-pill" aria-controls="h-contact">
+            <span className="h-status-main"><Icon k="Briefcase" size={15} /><span>open to work</span></span>
+            <span className="h-status-caret" aria-hidden="true"><Icon k="ChevronDown" size={14} /></span>
+          </button>
           <span className="h-card h-contact" id="h-contact" role="group" aria-label="Contact" data-swarm-skip>
-            <b>Let’s talk</b>
-            <span className="h-contact-lead">Freelance builds and AI engineering roles.</span>
-            {CONTACTS.map((c) => <Link key={c.url} to={c.url} {...c.ext} style={{ ['--c' as string]: c.color }}><i><Icon k={c.icon} /></i><span>{c.label}</span><em>{c.handle}</em></Link>)}
+            {CONTACTS.map((c) => <Link key={c.url} to={c.url} {...c.ext}><i><Icon k={c.icon} size={17} /></i><span>{c.label}</span><em>{c.handle}</em></Link>)}
+            <Link to="/projects" className="h-contact-foot"><span>all projects</span><em>{featuredWork.length} shipped</em></Link>
           </span>
         </span></p>
         <h1 className="h-stack" aria-label={person.name}>
@@ -120,6 +125,17 @@ export function Home() {
           </header>
           <Rail items={featuredWork} />
         </div>
+      </section>
+
+      <section className="h-stack-sec">
+        <div className="h-stack-head">
+          <div className="sec-head">
+            <h2>Stack</h2>
+            <p>Hover an icon to reveal the tool.</p>
+          </div>
+          <SpotifyCard />
+        </div>
+        <TechStack />
       </section>
 
       <section className="h-about">
