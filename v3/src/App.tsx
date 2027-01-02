@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useMatch } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { bySlug } from './data/work';
@@ -73,7 +74,7 @@ export default function App() {
   useEffect(startTraffic, []); // visitor counter: one view per load, a check-in every 30 s on any page
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {legacy && !match && <Navigate to={projectPath(legacy.slug)} state={{ background }} replace />}
       <Nav />
       <div className="curtain" ref={curtain} aria-hidden="true" data-swarm-skip><span ref={label} /></div>
@@ -93,6 +94,6 @@ export default function App() {
       <Footer />
       <ProjectOverlay project={project} background={background} />
       <ScrollDot />
-    </>
+    </MotionConfig>
   );
 }
