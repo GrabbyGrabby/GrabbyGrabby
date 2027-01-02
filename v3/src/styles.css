@@ -386,8 +386,10 @@ html.dark .theme-sun { display: block; }
 
 /* ---------- Case study ---------- */
 .case-hero { padding: 2.5rem var(--pad) 3rem; background: var(--field); color: var(--card-ink); }
-.case-hero--rn { background: var(--rn-bg); color: var(--rn-ink); }
-.case-hero--rn .case-facts { border-top-color: var(--rn-ink); }
+.case-hero--rn { background: #0d0d12; color: #ffffff; }
+.case-hero--rn .case-facts { border-top-color: rgb(255 255 255 / 0.25); }
+html.dark .case-hero--rn { background: var(--rn-bg); color: var(--rn-ink); }
+html.dark .case-hero--rn .case-facts { border-top-color: var(--rn-ink); }
 .case-back { text-decoration: none; opacity: 0.8; }
 .case-back:hover { opacity: 1; }
 .case-title.is-long { max-width: 18ch; font-size: clamp(2.6rem, 6vw, 5.6rem); line-height: 0.9; }
