@@ -59,7 +59,7 @@
   --heat-2: #ef5a5a;
   --heat-3: #dc2626;
   --heat-4: #991b1b;
-  --foot-bg: #ffffff;
+  --foot-bg: var(--hero-bg);
   --foot-ink: #0d0d12;
   --foot-line: rgb(13 13 18 / 0.14);
   --foot-muted: #5b5d66;
@@ -133,7 +133,7 @@ html.dark {
   --heat-2: #991b1b;
   --heat-3: #e11d2d;
   --heat-4: #ff3b3b;
-  --foot-bg: #06070a;
+  --foot-bg: var(--hero-bg);
   --foot-ink: #f3f4f6;
   --foot-line: rgb(255 255 255 / 0.2);
   --foot-muted: rgb(255 255 255 / 0.62);
