@@ -103,10 +103,23 @@ export function Home() {
           {experience.map((e) => (
             <li key={e.id}>
               <Link to={roleLink(e.id)} className="exp-row">
-                <span className="mono exp-date">{dateRange(e.display_date)}</span>
-                <div><h3>{e.company}</h3><p className="exp-role">{e.title}</p></div>
-                <p className="exp-sum">{e.summary}</p>
-                <span className="exp-open">Case study</span>
+                <div className="exp-top">
+                  <span className="mono exp-pill">{dateRange(e.display_date)}</span>
+                  <span className="mono exp-badge">EXPERIENCE</span>
+                </div>
+                <div className="exp-body">
+                  <div>
+                    <h3>{e.company}</h3>
+                    <p className="exp-role">{e.title}</p>
+                  </div>
+                  <p className="exp-sum">{e.summary}</p>
+                </div>
+                <div className="exp-foot">
+                  <div className="exp-tags">
+                    {e.skills.slice(0, 4).map((s) => <span key={s} className="mono">{s}</span>)}
+                  </div>
+                  <span className="exp-open">Case study <span aria-hidden="true">↗</span></span>
+                </div>
               </Link>
             </li>
           ))}
