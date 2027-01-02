@@ -12,7 +12,7 @@ export function ExperienceBody({ r }: { r: Role }) {
   const related = r.related_projects.map((id) => work.find((w) => w.id === id)).filter((w) => !!w);
   return (
     <>
-      <header className="case-hero" style={{ ['--field' as string]: ROLE_COLOR[r.id] ?? '#c6ff2e' }}>
+      <header className={`case-hero${r.id === 1 ? ' case-hero--rn' : ''}`} style={{ ['--field' as string]: ROLE_COLOR[r.id] ?? '#c6ff2e' }}>
         <p className="mono case-back">Experience · {dateRange(r.display_date)}</p>
         <h2 className="case-title">{r.company}</h2>
         <p className="case-line"><b>Cloud PMS</b> — {r.title} · {r.summary.replace(/^Cloud PMS\s*—\s*/i, '')}</p>

@@ -35,10 +35,10 @@ export function Home() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const q = gsap.utils.selector(root);
     // No entrance: the hero is there, finished, from the first frame (the swarm, when chosen, builds it instead).
-    // The hero holds still and settles back into a card while the next section slides up over it.
+    // CSS sticky keeps .h-hero out of position:fixed so theme-fx Venom can tear hero text.
     gsap.to(q('.h-hero'), {
       scale: 0.9, borderRadius: 32, ease: 'none',
-      scrollTrigger: { trigger: q('.h-hero')[0], start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true, refreshPriority: 1 },
+      scrollTrigger: { trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight}`, scrub: true, refreshPriority: 1 },
     });
     // Experience rows rise in once as the list arrives; nothing is pinned or scrubbed here.
     gsap.from(q('.exp-list li'), { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: q('.exp-list')[0], start: 'top 75%' } });
@@ -48,8 +48,7 @@ export function Home() {
     <div className="home" ref={root}>
       <section className="h-hero">
         <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
-          {/* Hover, focus or tap: every way to reach me (the black-and-white site's "Let's talk" panel). */}
-          <button type="button" className="h-pop-btn" aria-controls="h-contact"><i className="h-dot" />Open to work</button>
+          <button type="button" className="h-pop-btn h-status-pill" aria-controls="h-contact">Open to work</button>
           <span className="h-card h-contact" id="h-contact" role="group" aria-label="Contact" data-swarm-skip>
             <b>Let’s talk</b>
             <span className="h-contact-lead">Freelance builds and AI engineering roles.</span>
@@ -102,7 +101,7 @@ export function Home() {
         <ol className="exp-list">
           {experience.map((e) => (
             <li key={e.id}>
-              <Link to={roleLink(e.id)} className="exp-row">
+              <Link to={roleLink(e.id)} className={`exp-row${e.id === 1 ? ' exp-row--rn' : ''}`}>
                 <span className="mono exp-date">{dateRange(e.display_date)}</span>
                 <div><h3>{e.company}</h3><p className="exp-role">{e.title}</p></div>
                 <p className="exp-sum">{e.summary}</p>
@@ -114,11 +113,13 @@ export function Home() {
       </section>
 
       <section className="h-work">
-        <header className="sec-head">
-          <h2>Selected work</h2>
-          <Link className="link" to="/projects">All projects</Link>
-        </header>
-        <Rail items={featuredWork} />
+        <div className="h-work-pin">
+          <header className="sec-head">
+            <h2>Selected work</h2>
+            <Link className="link" to="/projects">All projects</Link>
+          </header>
+          <Rail items={featuredWork} />
+        </div>
       </section>
 
       <section className="h-about">

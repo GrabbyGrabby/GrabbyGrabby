@@ -2,8 +2,8 @@ import { themeSwitch } from 'theme-fx';
 import venom from 'theme-fx/venom';
 
 const THEME_KEY = 'theme';
-const LIGHT_META = '#f7f8fc';
-const DARK_META = '#0b0c10';
+const LIGHT_META = '#fff8f0';
+const DARK_META = '#0d0d12';
 
 export function isDarkMode() {
   return document.documentElement.classList.contains('dark');
