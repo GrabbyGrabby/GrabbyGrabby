@@ -117,7 +117,7 @@ export function ProjectOverlay({ project: w, background }: { project?: Work; bac
         </div>
         <div className="ov-scroll" ref={scroller} data-lenis-prevent>
           {w ? <ProjectBody w={w} /> : <ExperienceBody r={role!} />}
-          <button type="button" className={`ov-next${!w && role ? ' is-dark' : ''}`} onClick={() => go(1)} style={{ ['--field' as string]: next.color }}>
+          <button type="button" className="ov-next" onClick={() => go(1)} style={{ ['--field' as string]: next.color }}>
             <span className="mono">Next →</span>
             <strong>{next.title}</strong>
           </button>

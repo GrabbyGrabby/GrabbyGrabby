@@ -11,6 +11,7 @@ import { roleLink } from '../components/ProjectOverlay';
 import { dateRange } from '../components/ExperienceBody';
 import { person } from '../content';
 import { useTraffic } from '../lib/traffic';
+import { ArrowUpRight, Briefcase, Building2, Calendar, Code2, MapPin, Layers } from 'lucide-react';
 import { Icon } from '../components/Icon';
 
 const n = (x: number) => x.toLocaleString('en-US');
@@ -104,21 +105,27 @@ export function Home() {
             <li key={e.id}>
               <Link to={roleLink(e.id)} className="exp-row">
                 <div className="exp-top">
-                  <span className="mono exp-pill">{dateRange(e.display_date)}</span>
-                  <span className="mono exp-badge">EXPERIENCE</span>
+                  <div className="exp-pills">
+                    <span className="exp-pill"><Calendar size={13} strokeWidth={2} aria-hidden="true" />{dateRange(e.display_date)}</span>
+                    <span className="exp-pill exp-pill--soft"><MapPin size={13} strokeWidth={2} aria-hidden="true" />Kolhapur, India</span>
+                  </div>
+                  <span className="exp-badge"><Briefcase size={13} strokeWidth={2} aria-hidden="true" />Internship</span>
                 </div>
                 <div className="exp-body">
-                  <div>
-                    <h3>{e.company}</h3>
-                    <p className="exp-role">{e.title}</p>
+                  <div className="exp-identity">
+                    <span className="exp-icon-tile" aria-hidden="true"><Building2 size={22} strokeWidth={1.9} /></span>
+                    <div>
+                      <h3>{e.company}</h3>
+                      <p className="exp-role"><Code2 size={15} strokeWidth={2} aria-hidden="true" />{e.title}</p>
+                    </div>
                   </div>
                   <p className="exp-sum">{e.summary}</p>
                 </div>
                 <div className="exp-foot">
                   <div className="exp-tags">
-                    {e.skills.slice(0, 4).map((s) => <span key={s} className="mono">{s}</span>)}
+                    {e.skills.slice(0, 4).map((s) => <span key={s}><Layers size={12} strokeWidth={2} aria-hidden="true" />{s}</span>)}
                   </div>
-                  <span className="exp-open">Case study <span aria-hidden="true">↗</span></span>
+                  <span className="exp-open">Case study<ArrowUpRight size={16} strokeWidth={2.1} aria-hidden="true" /></span>
                 </div>
               </Link>
             </li>

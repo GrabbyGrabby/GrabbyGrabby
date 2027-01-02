@@ -1,3 +1,4 @@
+import { ArrowUpRight, Calendar, Code2 } from 'lucide-react';
 import { Heatmap } from '../components/Heatmap';
 import { Link } from 'react-router-dom';
 import { openSource, person, principles } from '../content';
@@ -23,7 +24,7 @@ export function AboutPage() {
       <section className="ab-sec"><h2>On GitHub</h2><Heatmap /></section>
       <section className="ab-sec">
         <h2>Experience</h2>
-        <ol className="ab-roles">{experience.map((r) => <li key={r.id}><Link to={roleLink(r.id)}><p className="mono">{dateRange(r.display_date)}</p><h3>{r.company}<span>{r.title}</span></h3><p>{r.summary}</p><b className="exp-open">Case study</b></Link></li>)}</ol>
+        <ol className="ab-roles">{experience.map((r) => <li key={r.id}><Link to={roleLink(r.id)}><p className="exp-pill"><Calendar size={13} strokeWidth={2} aria-hidden="true" />{dateRange(r.display_date)}</p><h3>{r.company}<span><Code2 size={14} strokeWidth={2} aria-hidden="true" />{r.title}</span></h3><p>{r.summary}</p><b className="exp-open">Case study<ArrowUpRight size={15} strokeWidth={2.1} aria-hidden="true" /></b></Link></li>)}</ol>
       </section>
       <section className="ab-sec">
         <h2>How I work</h2>
