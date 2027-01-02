@@ -11,7 +11,6 @@ import { roleLink } from '../components/ProjectOverlay';
 import { dateRange } from '../components/ExperienceBody';
 import { person } from '../content';
 import { useTraffic } from '../lib/traffic';
-import { ArrowUpRight, Briefcase, BriefcaseBusiness, Building2, Calendar, ChevronDown, Code2, Layers, MapPin, Radio } from 'lucide-react';
 import { Icon } from '../components/Icon';
 
 const n = (x: number) => x.toLocaleString('en-US');
@@ -39,7 +38,7 @@ export function Home() {
     // The hero holds still and settles back into a card while the next section slides up over it.
     gsap.to(q('.h-hero'), {
       scale: 0.9, borderRadius: 32, ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight}`, scrub: true, refreshPriority: 1 },
+      scrollTrigger: { trigger: q('.h-hero')[0], start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true, refreshPriority: 1 },
     });
     // Experience rows rise in once as the list arrives; nothing is pinned or scrubbed here.
     gsap.from(q('.exp-list li'), { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: q('.exp-list')[0], start: 'top 75%' } });
@@ -48,8 +47,9 @@ export function Home() {
   return (
     <div className="home" ref={root}>
       <section className="h-hero">
-        <p className="h-meta"><span className="mono h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
-          <button type="button" className="h-status-btn" aria-controls="h-contact"><BriefcaseBusiness size={14} strokeWidth={1.9} aria-hidden="true" /><span>Open to work</span><ChevronDown size={13} strokeWidth={2} aria-hidden="true" /></button>
+        <p className="mono h-meta"><span className="h-who">{person.name} · {person.jobTitle}</span> <span className="h-status h-pop" onKeyDown={blurOnEscape}>
+          {/* Hover, focus or tap: every way to reach me (the black-and-white site's "Let's talk" panel). */}
+          <button type="button" className="h-pop-btn" aria-controls="h-contact"><i className="h-dot" />Open to work</button>
           <span className="h-card h-contact" id="h-contact" role="group" aria-label="Contact" data-swarm-skip>
             <b>Let’s talk</b>
             <span className="h-contact-lead">Freelance builds and AI engineering roles.</span>
@@ -57,8 +57,8 @@ export function Home() {
           </span>
         </span></p>
         <h1 className="h-stack" aria-label={person.name}>
-          <span className="h-line">SHIVAJI</span>
-          <span className="h-line">JADHAV</span>
+          <span className="h-line">{'SHIVAJI'.split('').map((c, i) => <span key={i}>{c}</span>)}</span>
+          <span className="h-line">{'JADHAV'.split('').map((c, i) => <span key={i}>{c}</span>)}</span>
         </h1>
         <dl className="h-facts">
           <div><dt className="mono">Now</dt><dd>Frontend Developer Intern · RN Softwares</dd></div>
@@ -70,12 +70,12 @@ export function Home() {
             <div className="h-visitors"><dt className="mono">Visitors</dt><dd className="h-pop" onKeyDown={blurOnEscape}>
               {/* Hover, focus or tap for the full numbers. */}
               <button type="button" className="h-pop-btn" aria-describedby="h-vis-card">
-                {traffic.activeNow > 0 && <Radio size={13} strokeWidth={2} aria-hidden="true" />}
+                {traffic.activeNow > 0 && <i className="h-dot" />}
                 {traffic.visitorNumber ? `You're #${n(traffic.visitorNumber)}` : `${n(traffic.totalViews)} views`}
                 {traffic.activeNow > 0 && ` · ${n(traffic.activeNow)} here now`}
               </button>
               <div className="h-card h-vis-card" id="h-vis-card" role="tooltip" data-swarm-skip>
-                <p className="h-vis-live"><Radio size={13} strokeWidth={2} aria-hidden="true" />{n(traffic.activeNow)} here now</p>
+                <p className="mono h-vis-live"><i className="h-dot" />{n(traffic.activeNow)} here now</p>
                 <dl>
                   {traffic.visitorNumber && <div><dt>You</dt><dd>#{n(traffic.visitorNumber)}</dd></div>}
                   <div><dt>Visitors</dt><dd>{n(traffic.uniqueVisitors)}</dd></div>
@@ -103,29 +103,10 @@ export function Home() {
           {experience.map((e) => (
             <li key={e.id}>
               <Link to={roleLink(e.id)} className="exp-row">
-                <div className="exp-top">
-                  <div className="exp-pills">
-                    <span className="exp-pill"><Calendar size={13} strokeWidth={2} aria-hidden="true" />{dateRange(e.display_date)}</span>
-                    <span className="exp-pill exp-pill--soft"><MapPin size={13} strokeWidth={2} aria-hidden="true" />Kolhapur, India</span>
-                  </div>
-                  <span className="exp-badge"><Briefcase size={13} strokeWidth={2} aria-hidden="true" />Internship</span>
-                </div>
-                <div className="exp-body">
-                  <div className="exp-identity">
-                    <span className="exp-icon-tile" aria-hidden="true"><Building2 size={22} strokeWidth={1.9} /></span>
-                    <div>
-                      <h3>{e.company}</h3>
-                      <p className="exp-role"><Code2 size={15} strokeWidth={2} aria-hidden="true" />{e.title}</p>
-                    </div>
-                  </div>
-                  <p className="exp-sum">{e.summary}</p>
-                </div>
-                <div className="exp-foot">
-                  <div className="exp-tags">
-                    {e.skills.slice(0, 4).map((s) => <span key={s}><Layers size={12} strokeWidth={2} aria-hidden="true" />{s}</span>)}
-                  </div>
-                  <span className="exp-open">Case study<ArrowUpRight size={16} strokeWidth={2.1} aria-hidden="true" /></span>
-                </div>
+                <span className="mono exp-date">{dateRange(e.display_date)}</span>
+                <div><h3>{e.company}</h3><p className="exp-role">{e.title}</p></div>
+                <p className="exp-sum">{e.summary}</p>
+                <span className="exp-open">Case study</span>
               </Link>
             </li>
           ))}

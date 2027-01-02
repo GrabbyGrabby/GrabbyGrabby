@@ -9,7 +9,6 @@ import { notes } from '../data/notes';
 import { startSwarm } from '../lib/swarm';
 import { siteMd } from '../lib/markdown';
 import { CopyButton, siteRoot } from './CopyButton';
-import { BriefcaseBusiness } from 'lucide-react';
 import { Icon } from './Icon';
 
 const WORD = 'Grabby';
@@ -38,7 +37,7 @@ export function Footer() {
           </div>
         </div>
         <dl className="foot-sheet">
-          <div><dt className="mono">Status</dt><dd className="foot-status"><BriefcaseBusiness size={15} strokeWidth={1.9} aria-hidden="true" /><span>Open to work · Full-stack &amp; AI engineering roles</span></dd></div>
+          <div><dt className="mono">Status</dt><dd><i className="h-dot" />Open to work: full-stack &amp; AI engineering roles</dd></div>
           <div><dt className="mono">Based in</dt><dd>Pune, India · <IstClock /> IST</dd></div>
           <div><dt className="mono">Expertise</dt><dd className="foot-links">
             {topics.map(({ path, heading }) => <Link key={path} to={path}>{heading}</Link>)}
